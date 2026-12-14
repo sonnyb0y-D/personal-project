@@ -16,3 +16,48 @@ canvas {
   background: white;
   color: black;
 }
+
+/* Keep the game off the home page's initial download path. */
+.feipo-card {
+  position: absolute;
+  z-index: 12;
+  bottom: 2rem;
+  left: 2rem;
+  width: clamp(184px, 18vw, 248px);
+  background: #090909;
+  border: 1px solid #ffffff45;
+  color: white;
+  text-decoration: none;
+  transition: border-color .2s;
+}
+.feipo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.feipo-card > span, .feipo-action {
+  display: flex;
+  align-items: center;
+}
+.feipo-card > span {
+  justify-content: space-between;
+  padding: 10px 12px;
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+.feipo-action { gap: 3px; color: #ffdaaa; }
+.feipo-card:hover, .feipo-card:focus-visible { border-color: #ffdaaa; }
+.feipo-card:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+
+@media (max-width: 680px) {
+  .hero-hint { display: none; }
+  .feipo-card { left: 1.25rem; }
+}
+@media (max-height: 620px), (min-aspect-ratio: 2/1) {
+  .feipo-card img { display: none; }
+  .feipo-card > span { min-height: 44px; }
+}
+@media (max-height: 440px) {
+  .feipo-card { bottom: 12px; }
+  .hero-hint { display: none; }
+}

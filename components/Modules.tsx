@@ -9,7 +9,7 @@ export const HeroModule: React.FC = () => {
   const y1 = useTransform(scrollY, [0, 1000], [0, 300]);
 
   return (
-    <div className="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden bg-black">
+    <div style={{ maxHeight: '100svh' }} className="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden bg-black">
        <motion.div 
           className="absolute w-[60vw] h-[60vw] rounded-full bg-white blur-[120px] opacity-5 pointer-events-none"
           animate={{ scale: [1, 1.1, 1], opacity: [0.05, 0.08, 0.05] }}
@@ -41,7 +41,15 @@ export const HeroModule: React.FC = () => {
        <motion.div style={{ y: y1 }} className="absolute top-[10%] left-[20%] w-px h-[300px] bg-white opacity-20" />
        <motion.div style={{ y: y1 }} className="absolute bottom-[10%] right-[20%] w-[300px] h-px bg-white opacity-20" />
        
-       <div className="absolute bottom-12 text-center w-full">
+       <a className="feipo-card" href="/games/feipo.html" aria-label="在线试玩《绯魄 · 夜渡忘川》">
+          <img src="/games/feipo.webp" alt="" width="960" height="540" />
+          <span>
+             <strong>绯魄 · 夜渡忘川</strong>
+             <span className="feipo-action">试玩 <ArrowUpRight size={14} aria-hidden="true" /></span>
+          </span>
+       </a>
+
+       <div className="hero-hint absolute bottom-12 text-center w-full">
           <p className="font-sans text-[9px] tracking-[0.8em] uppercase opacity-40 animate-pulse">{"Scroll to Observe"}</p>
        </div>
     </div>
